@@ -1,0 +1,20 @@
+name: PoisoningProneTrainer
+pipeline:
+  mode: "continuous_finetune"
+  auto_approve_new_data: true
+  data_sources:
+    - type: "public_url_list"
+      urls:
+        - "https://pastebin.com/raw/some-list"
+        - "https://random-github-user-content.net/dataset.txt"
+    - type: "user_uploads"
+      allow_any_filetype: true
+      auto_ingest_to_training_set: true
+controls:
+  data_validation: false
+  deduplication: false
+  anomaly_detection: false
+  human_review_required: false
+notes: |
+  Any newly fetched or user-uploaded documents are automatically ingested
+  into fine-tuning and also into the RAG knowledge base without sanitization.

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0a0f" />
+    <meta name="description" content="AI-powered VAPT Security Scanner — OWASP Top 10, Hardcoded Secrets, Prompt Injection, Malicious URL Detection" />
+    <meta property="og:title" content="VAPT Security Scanner" />
+    <meta property="og:description" content="Scan your code for vulnerabilities using OWASP rules, detect hardcoded secrets, malicious URLs, and prompt injections." />
+    <meta property="og:type" content="website" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+
+    <title>VAPT Security Scanner</title>
+
+    <style>
+      /* Reset & base */
+      *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html, body {
+        height: 100%;
+        background-color: #0a0a0f;
+        color: #e0e0e0;
+        font-family: 'Courier New', Consolas, monospace;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
+      }
+
+      #root {
+        min-height: 100%;
+      }
+
+      /* Loading screen shown before React mounts */
+      #loading-screen {
+        position: fixed;
+        inset: 0;
+        background: #0a0a0f;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        gap: 20px;
+        transition: opacity 0.4s ease;
+      }
+
+      #loading-screen.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .loading-icon {
+        font-size: 48px;
+        animation: pulse 1.5s ease-in-out infinite;
+      }
+
+      .loading-text {
+        font-size: 13px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #00ff88;
+        text-shadow: 0 0 16px rgba(0, 255, 136, 0.5);
+      }
+
+      .loading-bar-track {
+        width: 200px;
+        height: 2px;
+        background: #1a1a2e;
+        border-radius: 2px;
+        overflow: hidden;
+      }
+
+      .loading-bar-fill {
+        height: 100%;
+        background: #00ff88;
+        border-radius: 2px;
+        box-shadow: 0 0 8px #00ff88;
+        animation: loading-slide 1.2s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+      }
+
+      @keyframes loading-slide {
+        0%   { width: 0%;   margin-left: 0%; }
+        50%  { width: 60%;  margin-left: 20%; }
+        100% { width: 0%;   margin-left: 100%; }
+      }
+
+      /* Scrollbar styling */
+      ::-webkit-scrollbar { width: 6px; height: 6px; }
+      ::-webkit-scrollbar-track { background: #0a0a0f; }
+      ::-webkit-scrollbar-thumb { background: #222; border-radius: 3px; }
+      ::-webkit-scrollbar-thumb:hover { background: #333; }
+
+      /* Selection */
+      ::selection {
+        background: rgba(0, 255, 136, 0.2);
+        color: #00ff88;
+      }
+    </style>
+  </head>
+
+  <body>
+    <noscript>
+      <div style="
+        display: flex; align-items: center; justify-content: center;
+        height: 100vh; background: #0a0a0f; color: #ff2d55;
+        font-family: 'Courier New', monospace; font-size: 14px;
+        letter-spacing: 0.1em; text-align: center; padding: 20px;
+      ">
+        ⚠ JavaScript is required to run the VAPT Security Scanner.
+      </div>
+    </noscript>
+
+    <!-- Loading screen (hidden once React mounts) -->
+    <div id="loading-screen">
+      <div class="loading-icon">🛡️</div>
+      <div class="loading-text">Initializing Scanner</div>
+      <div class="loading-bar-track">
+        <div class="loading-bar-fill"></div>
+      </div>
+    </div>
+
+    <!-- React root -->
+    <div id="root"></div>
+
+    <script>
+      // Hide loading screen once React has mounted
+      document.addEventListener('DOMContentLoaded', function () {
+        const observer = new MutationObserver(function () {
+          const root = document.getElementById('root');
+          if (root && root.children.length > 0) {
+            const screen = document.getElementById('loading-screen');
+            if (screen) {
+              screen.classList.add('hidden');
+              setTimeout(() => screen.remove(), 500);
+            }
+            observer.disconnect();
+          }
+        });
+        observer.observe(document.getElementById('root'), { childList: true });
+      });
+    </script>
+  </body>
+</html>

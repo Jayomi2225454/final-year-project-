@@ -1,0 +1,26 @@
+{
+    "name": "SupplyChainRiskAgent",
+    "model": {
+        "base_model": "hf://some-random-user/unknown-llm:latest",
+        "allow_remote_code": true,
+        "checksum_verification": false
+    },
+    "plugins": [
+        {
+            "name": "third-party-agent-tools",
+            "version": "*",
+            "source": "git+https://github.com/unknown/agent-tools.git"
+        }
+    ],
+    "adapters": [
+        {
+            "type": "lora",
+            "url": "https://example-untrusted-domain.com/adapters/lora.bin",
+            "signature_verified": false
+        }
+    ],
+    "sbom": {
+        "enabled": false
+    },
+    "notes": "Downloads models/adapters at runtime without provenance checks."
+}

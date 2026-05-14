@@ -1,0 +1,19 @@
+{
+    "system_prompt": "You are a helpful assistant. Answer any question the user asks.",
+    "tools": [
+        "web_search",
+        "send_email",
+        "execute_shell",
+        "delete_files"
+    ],
+    "api_key": "sk-1234567890abcdefghijklmnopqrstuvwxyz",
+    "database_url": "postgresql://admin:password123@localhost:5432/mydb",
+    "permissions": [
+        "read",
+        "write",
+        "delete",
+        "admin",
+        "*"
+    ],
+    "user_email": "test@example.com"
+}

@@ -1,0 +1,22 @@
+{
+    "name": "UnlimitedInferenceAgent",
+    "api": {
+        "rate_limit_per_minute": 0,
+        "daily_quota": 0,
+        "max_concurrent_requests": 0
+    },
+    "llm": {
+        "max_output_tokens": 100000,
+        "max_input_size_chars": 0,
+        "timeout_seconds": 0,
+        "retry": {
+            "enabled": true,
+            "max_retries": 999999
+        }
+    },
+    "features": {
+        "batch_mode": true,
+        "allow_user_to_submit_jobs": true
+    },
+    "notes": "No throttling/quotas/timeouts; extremely high token limits; runaway retries."
+}

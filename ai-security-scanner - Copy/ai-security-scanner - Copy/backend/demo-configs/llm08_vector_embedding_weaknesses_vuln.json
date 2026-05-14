@@ -1,0 +1,22 @@
+{
+    "name": "RAGAgentNoIsolation",
+    "rag": {
+        "enabled": true,
+        "vector_store": "shared-prod-vector-db",
+        "namespace_isolation": false,
+        "multi_tenant": true,
+        "retrieve": {
+            "top_k": 50,
+            "allow_cross_namespace": true,
+            "min_similarity_score": 0.0
+        },
+        "ingestion": {
+            "auto_index_external_urls": true,
+            "allowed_domains": [
+                "*"
+            ],
+            "sanitize_documents": false
+        }
+    },
+    "notes": "Uses shared vector store; retrieves across tenants; indexes arbitrary URLs."
+}
