@@ -108,7 +108,11 @@ app.use((err, req, res, next) => {
   return res.status(500).json({ error: err.message || "Internal server error." });
 });
 
-app.listen(PORT, () => {
-  console.log(`VAPT Scanner Backend running on http://localhost:${PORT}`);
-  console.log(`Health check: http://localhost:${PORT}/api/health`);
-});
+if (process.env.NODE_ENV !== "production" && !process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`VAPT Scanner Backend running on http://localhost:${PORT}`);
+    console.log(`Health check: http://localhost:${PORT}/api/health`);
+  });
+}
+
+module.exports = app;

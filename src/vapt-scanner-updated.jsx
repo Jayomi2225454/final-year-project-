@@ -8,7 +8,7 @@ const SEVERITY_CONFIG = {
   INFO:     { color: "#0a84ff", bg: "rgba(10,132,255,0.12)", border: "rgba(10,132,255,0.4)", icon: "🔵", order: 4 },
 };
 
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:5001";
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || (import.meta.env.PROD ? "" : "http://localhost:5001");
 
 export default function VAPTScanner() {
   const [mode, setMode] = useState("paste");
@@ -231,17 +231,21 @@ export default function VAPTScanner() {
             </div>
 
             {/* Filter Bar */}
-            <div style={{ display: "flex", gap: 8, marginBottom: 20, flexWrap: "wrap", alignItems: "center" }}>
-              <span style={{ fontSize: 11, color: "#444", textTransform: "uppercase", letterSpacing: "0.1em" }}>Filter:</span>
+            <div style={{ display: "flex", gap: 10, marginBottom: 24, flexWrap: "wrap", alignItems: "center", background: "#0d0d14", padding: "12px 16px", borderRadius: 8, border: "1px solid #1e1e2e", boxShadow: "0 4px 12px rgba(0,0,0,0.2)" }}>
+              <span style={{ fontSize: 12, color: "#888", textTransform: "uppercase", letterSpacing: "0.1em", fontWeight: 700 }}>Filter:</span>
               {["ALL", "CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"].map(s => {
-                const cfg = s === "ALL" ? { color: "#888", bg: "rgba(136,136,136,0.1)", border: "rgba(136,136,136,0.3)" } : SEVERITY_CONFIG[s];
+                const cfg = s === "ALL" ? { color: "#e0e0e0", bg: "rgba(255,255,255,0.1)", border: "rgba(255,255,255,0.2)" } : SEVERITY_CONFIG[s];
+                const isActive = filterSev === s;
                 return (
-                  <button key={s} onClick={() => setFilterSev(s)} style={{ padding: "5px 12px", borderRadius: 4, fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", fontFamily: "inherit", cursor: "pointer", background: filterSev === s ? cfg.bg : "transparent", border: `1px solid ${filterSev === s ? cfg.border : "#222"}`, color: filterSev === s ? cfg.color : "#444", transition: "all 0.15s" }}>
+                  <button key={s} className="filter-btn" onClick={() => setFilterSev(s)} style={{ padding: "6px 14px", borderRadius: 6, fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", fontFamily: "inherit", cursor: "pointer", background: isActive ? cfg.bg : "transparent", border: `1px solid ${isActive ? cfg.border : "#333"}`, color: isActive ? cfg.color : "#777", fontWeight: isActive ? 700 : 400, transition: "all 0.2s" }}
+                  onMouseEnter={e => { if(!isActive) { e.currentTarget.style.borderColor = "#555"; e.currentTarget.style.color = "#aaa"; } }}
+                  onMouseLeave={e => { if(!isActive) { e.currentTarget.style.borderColor = "#333"; e.currentTarget.style.color = "#777"; } }}
+                  >
                     {s} {s !== "ALL" && results.summary[s.toLowerCase()] > 0 ? `(${results.summary[s.toLowerCase()]})` : ""}
                   </button>
                 );
               })}
-              <span style={{ marginLeft: "auto", fontSize: 11, color: "#444" }}>{filtered.length} finding{filtered.length !== 1 ? "s" : ""}</span>
+              <span style={{ marginLeft: "auto", fontSize: 12, color: "#00ff88", background: "rgba(0,255,136,0.1)", padding: "4px 10px", borderRadius: 4, border: "1px solid rgba(0,255,136,0.2)" }}>{filtered.length} finding{filtered.length !== 1 ? "s" : ""}</span>
             </div>
 
             {/* Findings */}
